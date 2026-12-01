@@ -179,7 +179,8 @@ h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -.02em
 .tag-aud.amb { color: #9a7300; }
 .card-body { padding: 15px 17px 17px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .card-cat { font-size: 12px; color: var(--txt-2); }
-.card-name { font-size: 16px; font-weight: 600; }
+.card-name { font-size: 16px; font-weight: 600; color: var(--txt); }
+a.card { color: inherit; }
 .card-benefit { font-size: 14px; color: var(--txt-2); }
 
 .empty { grid-column: 1 / -1; text-align: center; padding: 40px 0; color: var(--txt-2); }

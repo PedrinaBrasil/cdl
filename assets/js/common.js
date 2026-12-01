@@ -1,6 +1,13 @@
 (function (window) {
   "use strict";
 
+  // Dados vêm da API REST do Supabase (tabelas públicas de leitura: empresas, beneficios).
+  // A chave abaixo é a "publishable key" (equivalente à anon public) — feita para ficar
+  // visível no código do navegador. A segurança vem do Row Level Security + GRANTs
+  // configurados no banco (somente SELECT liberado para o papel anon).
+  var SUPABASE_URL = "https://luoxtysbesptmkptytfw.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_YVDKVO3LS9JPLYXiu83gCA_Tr3utrX-";
+
   var ICONES_CATEGORIA = {
     "Alimentação": "🛒",
     "Restaurantes": "🍽️",
@@ -37,12 +44,27 @@
     return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
   }
 
+  function pedirSupabase(tabela) {
+    return fetch(SUPABASE_URL + "/rest/v1/" + tabela + "?select=*&order=id", {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: "Bearer " + SUPABASE_KEY
+      }
+    }).then(function (r) {
+      if (!r.ok) throw new Error("Falha ao carregar " + tabela + " (HTTP " + r.status + ")");
+      return r.json();
+    });
+  }
+
   function carregarDados() {
     return Promise.all([
-      fetch("data/empresas.json").then(function (r) { return r.json(); }),
-      fetch("data/beneficios.json").then(function (r) { return r.json(); })
+      pedirSupabase("empresas"),
+      pedirSupabase("beneficios")
     ]).then(function (resultados) {
-      return { empresas: resultados[0], beneficios: resultados[1] };
+      var beneficios = resultados[1].map(function (b) {
+        return Object.assign({}, b, { empresaId: b.empresa_id });
+      });
+      return { empresas: resultados[0], beneficios: beneficios };
     });
   }
 
@@ -50,15 +72,28 @@
     return beneficios.find(function (b) { return b.empresaId === empresaId; });
   }
 
+  function logoHTML(empresa) {
+    if (empresa.foto) {
+      return '<img src="' + escapeHtml(empresa.foto) + '" alt="' + escapeHtml(empresa.nome) +
+        '" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;logo-mono&quot; style=&quot;background:' +
+        escapeHtml(empresa.cor || "#0A4DA2") + '&quot;>' + escapeHtml(iniciais(empresa.nome)) + "</div>'\">";
+    }
+    return '<div class="logo-mono" style="background:' + escapeHtml(empresa.cor || "#0A4DA2") + '">' +
+      escapeHtml(iniciais(empresa.nome)) + "</div>";
+  }
+
   function cartaoHTML(empresa, beneficio) {
     var aud = audiencia(beneficio ? beneficio.tipo : "ambos");
-    var cor = empresa.cor || "#0A4DA2";
     var titulo = beneficio ? beneficio.titulo : "Benefício a definir";
+    var tag = empresa.link ? "a" : "article";
+    var atributosLink = empresa.link
+      ? ' href="' + escapeHtml(empresa.link) + '" target="_blank" rel="noopener noreferrer"'
+      : "";
 
     return (
-      '<article class="card" data-cat="' + escapeHtml(empresa.categoria) + '" data-tipo="' + (beneficio ? beneficio.tipo : "") + '">' +
+      "<" + tag + ' class="card" data-cat="' + escapeHtml(empresa.categoria) + '" data-tipo="' + (beneficio ? beneficio.tipo : "") + '"' + atributosLink + ">" +
         '<div class="card-logo">' +
-          '<div class="logo-mono" style="background:' + escapeHtml(cor) + '">' + escapeHtml(iniciais(empresa.nome)) + "</div>" +
+          logoHTML(empresa) +
           '<span class="tag-aud ' + aud.classe + '">' + aud.texto + "</span>" +
         "</div>" +
         '<div class="card-body">' +
@@ -66,7 +101,7 @@
           '<span class="card-name">' + escapeHtml(empresa.nome) + "</span>" +
           '<span class="card-benefit">' + escapeHtml(titulo) + "</span>" +
         "</div>" +
-      "</article>"
+      "</" + tag + ">"
     );
   }
 
