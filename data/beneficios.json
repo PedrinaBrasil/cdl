@@ -1,0 +1,8 @@
+[
+  { "id": 1, "empresaId": 1, "titulo": "15% de desconto em roupas", "descricao": "Desconto válido em toda a loja para associados.", "tipo": "ambos" },
+  { "id": 2, "empresaId": 2, "titulo": "10% em produtos pet", "descricao": "Desconto em ração e acessórios para pets.", "tipo": "B2C" },
+  { "id": 3, "empresaId": 3, "titulo": "20% em consultas", "descricao": "Desconto em consultas e exames selecionados.", "tipo": "ambos" },
+  { "id": 4, "empresaId": 4, "titulo": "Suporte técnico com condição especial", "descricao": "Pacotes de suporte técnico para empresas associadas.", "tipo": "B2B" },
+  { "id": 5, "empresaId": 5, "titulo": "5% em pedidos", "descricao": "Desconto em pedidos acima de R$ 50.", "tipo": "B2C" },
+  { "id": 6, "empresaId": 6, "titulo": "Bolsas com condição especial", "descricao": "Descontos em cursos para colaboradores de empresas associadas.", "tipo": "B2B" }
+]

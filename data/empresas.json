@@ -1,0 +1,8 @@
+[
+  { "id": 1, "nome": "Exemplo Moda", "categoria": "Vestuário", "destaque": true },
+  { "id": 2, "nome": "Exemplo Pet", "categoria": "Pet Shop", "destaque": true },
+  { "id": 3, "nome": "Exemplo Saúde", "categoria": "Saúde e Bem-estar", "destaque": true },
+  { "id": 4, "nome": "Exemplo Tech", "categoria": "Tecnologia", "destaque": false },
+  { "id": 5, "nome": "Exemplo Alimentação", "categoria": "Alimentação", "destaque": false },
+  { "id": 6, "nome": "Exemplo Educação", "categoria": "Educação", "destaque": false }
+]
