@@ -1,8 +1,14 @@
 [
-  { "id": 1, "nome": "Exemplo Moda", "categoria": "Vestuário", "destaque": true },
-  { "id": 2, "nome": "Exemplo Pet", "categoria": "Pet Shop", "destaque": true },
-  { "id": 3, "nome": "Exemplo Saúde", "categoria": "Saúde e Bem-estar", "destaque": true },
-  { "id": 4, "nome": "Exemplo Tech", "categoria": "Tecnologia", "destaque": false },
-  { "id": 5, "nome": "Exemplo Alimentação", "categoria": "Alimentação", "destaque": false },
-  { "id": 6, "nome": "Exemplo Educação", "categoria": "Educação", "destaque": false }
+  { "id": 1, "nome": "Sabor da Serra Mercado", "categoria": "Alimentação", "cor": "#00A859", "destaque": true },
+  { "id": 2, "nome": "Cantina Boa Vista", "categoria": "Restaurantes", "cor": "#d35400", "destaque": true },
+  { "id": 3, "nome": "Vita Fit Academia", "categoria": "Academias", "cor": "#111111", "destaque": true },
+  { "id": 4, "nome": "Clínica Bem Natal", "categoria": "Saúde e Bem-estar", "cor": "#2ecc71", "destaque": false },
+  { "id": 5, "nome": "Lima & Souza Advogados", "categoria": "Advocacia", "cor": "#2c3e50", "destaque": false },
+  { "id": 6, "nome": "Certa Contábil", "categoria": "Contabilidade", "cor": "#0A4DA2", "destaque": false },
+  { "id": 7, "nome": "Educa Mais Cursos", "categoria": "Educação", "cor": "#8e44ad", "destaque": false },
+  { "id": 8, "nome": "TechNat Soluções", "categoria": "Tecnologia", "cor": "#0B3D80", "destaque": false },
+  { "id": 9, "nome": "Estilo Urbano Moda", "categoria": "Vestuário", "cor": "#c0392b", "destaque": false },
+  { "id": 10, "nome": "Amigo Pet Shop", "categoria": "Pet Shop", "cor": "#e67e22", "destaque": false },
+  { "id": 11, "nome": "Casa & Decor Ambientes", "categoria": "Móveis e Decoração", "cor": "#7f8c8d", "destaque": false },
+  { "id": 12, "nome": "Agência Nortear Marketing", "categoria": "Marketing", "cor": "#16a085", "destaque": false }
 ]

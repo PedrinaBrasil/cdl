@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parceiros — Clube de Benefícios CDL Natal</title>
+  <meta name="description" content="Catálogo de parceiros do Clube de Benefícios da CDL Natal: busque por nome, categoria ou público.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"><i></i><i></i><i></i></span>Clube CDL Natal</a>
+      <div class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="parceiros.html" class="on">Parceiros</a>
+        <a href="equipe.html">Benefícios para minha equipe</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="section section-gray" style="padding-top:40px; min-height:70vh">
+      <div class="wrap">
+        <h2>Todos os parceiros.</h2>
+        <p class="sub" style="margin-bottom:22px">Pesquise por empresa, categoria ou tipo de benefício.</p>
+
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="qPartners" type="search" placeholder="Buscar: academia, contabilidade, desconto..." autocomplete="off">
+        </div>
+
+        <div class="seg" id="audSeg">
+          <button class="on" data-seg="all">Todos</button>
+          <button data-seg="empresa">Para a empresa</button>
+          <button data-seg="equipe">Para a equipe</button>
+        </div>
+
+        <div class="chips" id="chipsPartners"></div>
+        <div class="result-info" id="infoPartners"></div>
+        <div class="grid" id="gridPartners"></div>
+        <p class="nota-exemplo">* Empresas e benefícios mostrados são exemplos para fins de demonstração.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><p>&copy; <span id="ano-atual"></span> CDL Natal — Clube de Benefícios.</p></div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/parceiros.js"></script>
+</body>
+</html>

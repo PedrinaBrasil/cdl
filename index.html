@@ -3,97 +3,115 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CDL Natal — Clube de Benefícios</title>
-  <meta name="description" content="Clube de benefícios da CDL Natal: descontos exclusivos de parceiros para empresas associadas e seus colaboradores.">
+  <title>Clube de Benefícios CDL Natal</title>
+  <meta name="description" content="Clube de Benefícios da CDL Natal: vantagens exclusivas para empresas associadas e suas equipes.">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="#">CDL <span>Benefícios</span></a>
-      <nav class="main-nav">
-        <a href="#parceiros-destaque">Parceiros</a>
-        <a href="#equipe" class="em-breve" title="Em breve">Benefícios para minha equipe</a>
-        <a href="#associado" class="em-breve" title="Em breve">Área do associado</a>
-      </nav>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"><i></i><i></i><i></i></span>Clube CDL Natal</a>
+      <div class="nav-links">
+        <a href="index.html" class="on">Início</a>
+        <a href="parceiros.html">Parceiros</a>
+        <a href="equipe.html">Benefícios para minha equipe</a>
+      </div>
     </div>
-  </header>
+  </nav>
 
   <main>
-    <section class="hero">
-      <div class="container hero-inner">
-        <h1>Vantagens exclusivas para associados da CDL Natal</h1>
-        <p>Sua empresa associada e seus colaboradores têm acesso a descontos de parceiros locais em diversas categorias.</p>
-        <a class="btn btn-primary em-breve" href="#associado" title="Em breve">Acessar área do associado</a>
+    <div class="hero wrap">
+      <div class="eyebrow">Exclusivo para associados CDL Natal</div>
+      <h1>Benefícios que fazem<br><span class="grad">sua empresa crescer.</span></h1>
+      <p class="lead">Descontos e vantagens em parceiros locais para a sua empresa e para toda a sua equipe.</p>
+      <div class="hero-actions">
+        <a class="btn btn-p" href="parceiros.html">Ver parceiros</a>
+        <a class="btn btn-s" href="equipe.html">Benefícios para minha equipe</a>
       </div>
-    </section>
+      <div class="stats">
+        <div class="stat"><b data-contador="parceiros">0</b><span>marcas parceiras</span></div>
+        <div class="stat"><b data-contador="categorias">0</b><span>categorias</span></div>
+        <div class="stat"><b data-contador="beneficios">0</b><span>benefícios disponíveis</span></div>
+      </div>
+    </div>
 
-    <section class="contadores" aria-label="Números do clube de benefícios">
-      <div class="container contadores-grid">
-        <div class="contador-card">
-          <span class="contador-valor" data-contador="parceiros">0</span>
-          <span class="contador-label">Parceiros</span>
+    <div class="section section-gray">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <h2>Explore por categoria.</h2>
+            <p class="sub">Serviços para a empresa e para quem trabalha nela.</p>
+          </div>
         </div>
-        <div class="contador-card">
-          <span class="contador-valor" data-contador="categorias">0</span>
-          <span class="contador-label">Categorias</span>
-        </div>
-        <div class="contador-card">
-          <span class="contador-valor" data-contador="beneficios">0</span>
-          <span class="contador-label">Benefícios disponíveis</span>
+        <div class="chips" id="homeCats">
+          <span class="sub">Carregando categorias…</span>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="categorias-section">
-      <div class="container">
-        <h2>Categorias de parceiros</h2>
-        <ul class="categorias-lista" id="lista-categorias">
-          <li class="placeholder">Carregando categorias…</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="parceiros-destaque" class="destaques-section">
-      <div class="container">
-        <h2>Parceiros em destaque</h2>
-        <div class="cards-grid" id="grid-destaques">
-          <p class="placeholder">Carregando parceiros…</p>
+    <div class="section">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <h2>Destaques.</h2>
+            <p class="sub">Alguns parceiros do clube.</p>
+          </div>
+          <a class="btn btn-s" href="parceiros.html">Ver todos ›</a>
         </div>
-        <p class="nota-exemplo">* Empresas e benefícios mostrados aqui são exemplos para fins de demonstração.</p>
+        <div class="grid" id="homeFeatured">
+          <p class="sub">Carregando parceiros…</p>
+        </div>
+        <p class="nota-exemplo">* Empresas e benefícios mostrados são exemplos para fins de demonstração.</p>
       </div>
-    </section>
+    </div>
 
-    <section class="como-funciona">
-      <div class="container">
-        <h2>Como funciona</h2>
-        <ol class="passos">
-          <li>
-            <span class="passo-numero">1</span>
+    <div class="section">
+      <div class="wrap">
+        <h2>Como funciona.</h2>
+        <div class="how">
+          <div class="how-item">
+            <div class="how-n" style="background:var(--azul)">1</div>
             <h3>Sua empresa é associada</h3>
             <p>Empresas associadas à CDL Natal recebem acesso ao clube de benefícios.</p>
-          </li>
-          <li>
-            <span class="passo-numero">2</span>
-            <h3>Escolha um parceiro</h3>
-            <p>Explore os parceiros e categorias disponíveis para encontrar o benefício ideal.</p>
-          </li>
-          <li>
-            <span class="passo-numero">3</span>
+          </div>
+          <div class="how-item">
+            <div class="how-n" style="background:var(--verde)">2</div>
+            <h3>Escolha o parceiro</h3>
+            <p>Busque por nome ou categoria e veja o benefício de cada marca.</p>
+          </div>
+          <div class="how-item">
+            <div class="how-n" style="background:var(--amarelo);color:#1d1d1f">3</div>
             <h3>Aproveite o desconto</h3>
-            <p>Solicite o código do benefício e aproveite a vantagem exclusiva.</p>
-          </li>
-        </ol>
+            <p>Apresente o benefício ao parceiro e aproveite a vantagem exclusiva.</p>
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
+
+    <div class="section">
+      <div class="wrap">
+        <div class="team-banner">
+          <div>
+            <h2>Benefícios para<br>minha equipe.</h2>
+            <p>Colaboradores de empresas associadas também aproveitam. Escolha o benefício e confira a vantagem disponível.</p>
+            <a class="btn" href="equipe.html">Conhecer benefícios da equipe</a>
+          </div>
+          <div class="team-visual">
+            <div><span>🏋️</span>Academias</div>
+            <div><span>🍽️</span>Restaurantes</div>
+            <div><span>👕</span>Moda</div>
+            <div><span>🩺</span>Saúde</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; <span id="ano-atual"></span> CDL Natal — Clube de Benefícios.</p>
-    </div>
+  <footer class="footer">
+    <div class="wrap"><p>&copy; <span id="ano-atual"></span> CDL Natal — Clube de Benefícios.</p></div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/home.js"></script>
 </body>
 </html>

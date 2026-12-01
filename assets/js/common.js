@@ -1,0 +1,244 @@
+(function (window) {
+  "use strict";
+
+  var ICONES_CATEGORIA = {
+    "Alimentação": "🛒",
+    "Restaurantes": "🍽️",
+    "Academias": "🏋️",
+    "Saúde e Bem-estar": "🩺",
+    "Advocacia": "⚖️",
+    "Contabilidade": "📊",
+    "Educação": "🎓",
+    "Tecnologia": "💻",
+    "Vestuário": "👕",
+    "Pet Shop": "🐾",
+    "Móveis e Decoração": "🛋️",
+    "Marketing": "📣"
+  };
+
+  var AUDIENCIA = {
+    B2B: { texto: "Empresa", classe: "emp" },
+    B2C: { texto: "Equipe", classe: "eq" },
+    ambos: { texto: "Empresa + equipe", classe: "amb" }
+  };
+
+  function iconeCategoria(categoria) {
+    return ICONES_CATEGORIA[categoria] || "🏷️";
+  }
+
+  function audiencia(tipo) {
+    return AUDIENCIA[tipo] || AUDIENCIA.ambos;
+  }
+
+  function iniciais(nome) {
+    var partes = nome.trim().split(/\s+/).filter(Boolean);
+    if (partes.length === 0) return "?";
+    if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+    return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+  }
+
+  function carregarDados() {
+    return Promise.all([
+      fetch("data/empresas.json").then(function (r) { return r.json(); }),
+      fetch("data/beneficios.json").then(function (r) { return r.json(); })
+    ]).then(function (resultados) {
+      return { empresas: resultados[0], beneficios: resultados[1] };
+    });
+  }
+
+  function beneficioDe(beneficios, empresaId) {
+    return beneficios.find(function (b) { return b.empresaId === empresaId; });
+  }
+
+  function cartaoHTML(empresa, beneficio) {
+    var aud = audiencia(beneficio ? beneficio.tipo : "ambos");
+    var cor = empresa.cor || "#0A4DA2";
+    var titulo = beneficio ? beneficio.titulo : "Benefício a definir";
+
+    return (
+      '<article class="card" data-cat="' + escapeHtml(empresa.categoria) + '" data-tipo="' + (beneficio ? beneficio.tipo : "") + '">' +
+        '<div class="card-logo">' +
+          '<div class="logo-mono" style="background:' + escapeHtml(cor) + '">' + escapeHtml(iniciais(empresa.nome)) + "</div>" +
+          '<span class="tag-aud ' + aud.classe + '">' + aud.texto + "</span>" +
+        "</div>" +
+        '<div class="card-body">' +
+          '<span class="card-cat">' + iconeCategoria(empresa.categoria) + " " + escapeHtml(empresa.categoria) + "</span>" +
+          '<span class="card-name">' + escapeHtml(empresa.nome) + "</span>" +
+          '<span class="card-benefit">' + escapeHtml(titulo) + "</span>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function escapeHtml(valor) {
+    var div = document.createElement("div");
+    div.textContent = valor == null ? "" : String(valor);
+    return div.innerHTML;
+  }
+
+  function animarContador(el, valorFinal) {
+    var duracao = 800;
+    var inicio = null;
+
+    function passo(timestamp) {
+      if (inicio === null) inicio = timestamp;
+      var progresso = Math.min((timestamp - inicio) / duracao, 1);
+      el.textContent = Math.round(progresso * valorFinal);
+      if (progresso < 1) requestAnimationFrame(passo);
+    }
+
+    requestAnimationFrame(passo);
+  }
+
+  function normalizar(texto) {
+    return String(texto || "")
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .toLowerCase();
+  }
+
+  function tipoCombinaComSegmento(tipo, segmento) {
+    if (segmento === "all") return true;
+    if (segmento === "empresa") return tipo === "B2B" || tipo === "ambos";
+    if (segmento === "equipe") return tipo === "B2C" || tipo === "ambos";
+    return true;
+  }
+
+  // Monta um catálogo filtrável (busca + categoria + segmento de público).
+  // config: {
+  //   elementos: { busca, chips, segmentado, grid, info },
+  //   tiposPermitidos: array de tipos fixos (ex.: ["B2C","ambos"]) ou null para todos,
+  //   categoriaInicial: categoria pré-selecionada (ex.: vinda da URL) ou null
+  // }
+  function iniciarCatalogo(config) {
+    var els = config.elementos;
+    var buscaEl = els.busca ? document.getElementById(els.busca) : null;
+    var chipsEl = els.chips ? document.getElementById(els.chips) : null;
+    var segEl = els.segmentado ? document.getElementById(els.segmentado) : null;
+    var gridEl = document.getElementById(els.grid);
+    var infoEl = els.info ? document.getElementById(els.info) : null;
+
+    var estado = {
+      q: "",
+      categoria: config.categoriaInicial || "all",
+      segmento: "all"
+    };
+
+    carregarDados()
+      .then(function (dados) {
+        function passaFiltroFixo(beneficio) {
+          if (!config.tiposPermitidos) return true;
+          return beneficio && config.tiposPermitidos.indexOf(beneficio.tipo) !== -1;
+        }
+
+        function itensBase() {
+          return dados.empresas
+            .map(function (empresa) {
+              return { empresa: empresa, beneficio: beneficioDe(dados.beneficios, empresa.id) };
+            })
+            .filter(function (item) {
+              return passaFiltroFixo(item.beneficio) &&
+                tipoCombinaComSegmento(item.beneficio ? item.beneficio.tipo : "ambos", estado.segmento);
+            });
+        }
+
+        function itensFiltrados() {
+          var base = itensBase();
+          var termo = normalizar(estado.q).trim();
+
+          return base.filter(function (item) {
+            if (estado.categoria !== "all" && item.empresa.categoria !== estado.categoria) return false;
+            if (!termo) return true;
+            var alvo = normalizar(
+              item.empresa.nome + " " + item.empresa.categoria + " " +
+              (item.beneficio ? item.beneficio.titulo + " " + item.beneficio.descricao : "")
+            );
+            return termo.split(/\s+/).every(function (palavra) { return alvo.indexOf(palavra) !== -1; });
+          }).sort(function (a, b) { return a.empresa.nome.localeCompare(b.empresa.nome, "pt-BR"); });
+        }
+
+        function desenharChips() {
+          if (!chipsEl) return;
+          var disponiveis = Array.from(new Set(itensBase().map(function (item) { return item.empresa.categoria; })));
+
+          var html = '<button class="chip' + (estado.categoria === "all" ? " on" : "") + '" data-cat="all">Todas</button>';
+          html += disponiveis.map(function (categoria) {
+            var ativo = estado.categoria === categoria ? " on" : "";
+            return '<button class="chip' + ativo + '" data-cat="' + escapeHtml(categoria) + '">' +
+              iconeCategoria(categoria) + " " + escapeHtml(categoria) + "</button>";
+          }).join("");
+
+          chipsEl.innerHTML = html;
+        }
+
+        function desenhar() {
+          desenharChips();
+
+          var lista = itensFiltrados();
+
+          if (gridEl) {
+            gridEl.innerHTML = lista.length
+              ? lista.map(function (item) { return cartaoHTML(item.empresa, item.beneficio); }).join("")
+              : '<div class="empty">Nenhum parceiro encontrado.<br>Tente outra palavra ou categoria.</div>';
+          }
+
+          if (infoEl) {
+            var rotuloCategoria = estado.categoria !== "all" ? " em " + estado.categoria : "";
+            var rotuloBusca = estado.q ? ' para "' + estado.q + '"' : "";
+            infoEl.textContent = lista.length + (lista.length === 1 ? " parceiro" : " parceiros") + rotuloCategoria + rotuloBusca;
+          }
+        }
+
+        if (buscaEl) {
+          buscaEl.addEventListener("input", function () {
+            estado.q = buscaEl.value;
+            desenhar();
+          });
+        }
+
+        if (chipsEl) {
+          chipsEl.addEventListener("click", function (evento) {
+            var botao = evento.target.closest("[data-cat]");
+            if (!botao) return;
+            estado.categoria = botao.dataset.cat;
+            desenhar();
+          });
+        }
+
+        if (segEl) {
+          segEl.addEventListener("click", function (evento) {
+            var botao = evento.target.closest("[data-seg]");
+            if (!botao) return;
+            estado.segmento = botao.dataset.seg;
+            segEl.querySelectorAll("[data-seg]").forEach(function (b) {
+              b.classList.toggle("on", b === botao);
+            });
+            desenhar();
+          });
+        }
+
+        desenhar();
+      })
+      .catch(function (erro) {
+        console.error("Não foi possível carregar os dados de empresas/benefícios:", erro);
+        if (gridEl) gridEl.innerHTML = '<div class="empty">Não foi possível carregar os parceiros agora.</div>';
+      });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var anoEl = document.getElementById("ano-atual");
+    if (anoEl) anoEl.textContent = new Date().getFullYear();
+  });
+
+  window.CDL = {
+    iconeCategoria: iconeCategoria,
+    audiencia: audiencia,
+    iniciais: iniciais,
+    carregarDados: carregarDados,
+    beneficioDe: beneficioDe,
+    cartaoHTML: cartaoHTML,
+    escapeHtml: escapeHtml,
+    animarContador: animarContador,
+    iniciarCatalogo: iniciarCatalogo
+  };
+})(window);

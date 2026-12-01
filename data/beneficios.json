@@ -1,8 +1,14 @@
 [
-  { "id": 1, "empresaId": 1, "titulo": "15% de desconto em roupas", "descricao": "Desconto válido em toda a loja para associados.", "tipo": "ambos" },
-  { "id": 2, "empresaId": 2, "titulo": "10% em produtos pet", "descricao": "Desconto em ração e acessórios para pets.", "tipo": "B2C" },
-  { "id": 3, "empresaId": 3, "titulo": "20% em consultas", "descricao": "Desconto em consultas e exames selecionados.", "tipo": "ambos" },
-  { "id": 4, "empresaId": 4, "titulo": "Suporte técnico com condição especial", "descricao": "Pacotes de suporte técnico para empresas associadas.", "tipo": "B2B" },
-  { "id": 5, "empresaId": 5, "titulo": "5% em pedidos", "descricao": "Desconto em pedidos acima de R$ 50.", "tipo": "B2C" },
-  { "id": 6, "empresaId": 6, "titulo": "Bolsas com condição especial", "descricao": "Descontos em cursos para colaboradores de empresas associadas.", "tipo": "B2B" }
+  { "id": 1, "empresaId": 1, "titulo": "10% em compras acima de R$ 150", "descricao": "Válido de segunda a quinta, apresente o código no caixa.", "tipo": "B2C" },
+  { "id": 2, "empresaId": 2, "titulo": "15% no almoço executivo", "descricao": "Seg. a sex., das 11h às 15h. Não cumulativo com outras promoções.", "tipo": "ambos" },
+  { "id": 3, "empresaId": 3, "titulo": "Isenção de matrícula + 20% na mensalidade", "descricao": "Válido para planos mensais ou anuais.", "tipo": "B2C" },
+  { "id": 4, "empresaId": 4, "titulo": "20% em consultas particulares", "descricao": "Agendamento prévio pelo telefone da clínica.", "tipo": "B2C" },
+  { "id": 5, "empresaId": 5, "titulo": "1ª consulta gratuita + 15% em contratos", "descricao": "Atendimento trabalhista, tributário e societário.", "tipo": "B2B" },
+  { "id": 6, "empresaId": 6, "titulo": "3 meses de honorários com 50% de desconto", "descricao": "Válido para novos contratos de empresas associadas.", "tipo": "B2B" },
+  { "id": 7, "empresaId": 7, "titulo": "Bolsas com condição especial para colaboradores", "descricao": "Descontos em cursos livres e técnicos.", "tipo": "B2B" },
+  { "id": 8, "empresaId": 8, "titulo": "Suporte técnico com condição especial", "descricao": "Pacotes de suporte para empresas associadas.", "tipo": "B2B" },
+  { "id": 9, "empresaId": 9, "titulo": "15% de desconto em toda a loja", "descricao": "Válido para associados e colaboradores de empresas associadas.", "tipo": "ambos" },
+  { "id": 10, "empresaId": 10, "titulo": "10% em produtos e serviços pet", "descricao": "Desconto em ração, acessórios e banho e tosa.", "tipo": "B2C" },
+  { "id": 11, "empresaId": 11, "titulo": "12% em móveis planejados", "descricao": "Desconto em projetos fechados até o fim do mês.", "tipo": "ambos" },
+  { "id": 12, "empresaId": 12, "titulo": "20% em pacotes de marketing digital", "descricao": "Para empresas associadas que fecharem pacote trimestral.", "tipo": "B2B" }
 ]
