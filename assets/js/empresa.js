@@ -45,28 +45,38 @@
       document.getElementById("empresaCategoria").textContent = CDL.iconeCategoria(empresa.categoria) + " " + empresa.categoria;
       document.getElementById("empresaNome").textContent = empresa.nome;
 
+      if (empresa.apresentacao) {
+        var elApresentacao = document.getElementById("empresaApresentacaoTexto");
+        elApresentacao.textContent = empresa.apresentacao;
+        elApresentacao.classList.remove("hidden");
+      }
+
       if (empresa.telefone) {
         var digitos = String(empresa.telefone).replace(/\D/g, "");
+        var elTelefone = document.getElementById("empresaTelefoneItem");
+        elTelefone.classList.remove("hidden");
+        elTelefone.innerHTML = '<a class="btn btn-s" href="tel:' + digitos + '">📞 ' + CDL.escapeHtml(empresa.telefone) + "</a>";
         document.getElementById("empresaContato").classList.remove("hidden");
-        document.getElementById("empresaTelefone").innerHTML =
-          '<a class="btn btn-s" href="tel:' + digitos + '">📞 ' + CDL.escapeHtml(empresa.telefone) + "</a>";
       }
 
-      var botoes = [];
+      var temLink = false;
+
       if (empresa.link) {
-        botoes.push('<a class="btn btn-s" href="' + CDL.escapeHtml(empresa.link) + '" target="_blank" rel="noopener noreferrer">🌐 Site</a>');
-      }
-      if (empresa.instagram) {
-        botoes.push('<a class="btn btn-s" href="' + CDL.escapeHtml(empresa.instagram) + '" target="_blank" rel="noopener noreferrer">📷 Instagram</a>');
-      }
-      if (botoes.length) {
-        document.getElementById("empresaLinks").classList.remove("hidden");
-        document.getElementById("empresaLinksBotoes").innerHTML = botoes.join("");
+        var elSite = document.getElementById("empresaSiteItem");
+        elSite.classList.remove("hidden");
+        elSite.innerHTML = '<a class="btn btn-s" href="' + CDL.escapeHtml(empresa.link) + '" target="_blank" rel="noopener noreferrer">🌐 Site</a>';
+        temLink = true;
       }
 
-      if (empresa.apresentacao) {
-        document.getElementById("empresaApresentacao").classList.remove("hidden");
-        document.getElementById("empresaApresentacaoTexto").textContent = empresa.apresentacao;
+      if (empresa.instagram) {
+        var elInstagram = document.getElementById("empresaInstagramItem");
+        elInstagram.classList.remove("hidden");
+        elInstagram.innerHTML = '<a class="btn btn-s" href="' + CDL.escapeHtml(empresa.instagram) + '" target="_blank" rel="noopener noreferrer">📷 Instagram</a>';
+        temLink = true;
+      }
+
+      if (temLink) {
+        document.getElementById("empresaLinks").classList.remove("hidden");
       }
 
       if (empresa.servicos) {
@@ -74,16 +84,9 @@
         document.getElementById("empresaServicosTexto").textContent = empresa.servicos;
       }
 
-      var paraEmpresa = dados.beneficios.filter(function (b) { return b.tipo === "B2B" || b.tipo === "ambos"; });
-      var paraEquipe = dados.beneficios.filter(function (b) { return b.tipo === "B2C" || b.tipo === "ambos"; });
-
-      document.getElementById("beneficiosEmpresaLista").innerHTML = paraEmpresa.length
-        ? paraEmpresa.map(itemBeneficioHTML).join("")
-        : '<p class="sub">Nenhum benefício para a empresa cadastrado ainda.</p>';
-
-      document.getElementById("beneficiosEquipeLista").innerHTML = paraEquipe.length
-        ? paraEquipe.map(itemBeneficioHTML).join("")
-        : '<p class="sub">Nenhum benefício para a equipe cadastrado ainda.</p>';
+      document.getElementById("beneficiosLista").innerHTML = dados.beneficios.length
+        ? dados.beneficios.map(itemBeneficioHTML).join("")
+        : '<p class="sub">Nenhum benefício cadastrado ainda.</p>';
 
       elCarregando.classList.add("hidden");
       elConteudo.classList.remove("hidden");

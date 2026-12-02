@@ -27,6 +27,7 @@ body {
 }
 
 a { color: var(--azul); text-decoration: none; }
+img { max-width: 100%; }
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
@@ -163,8 +164,9 @@ h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -.02em
 .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .card-logo {
   aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center;
-  background: var(--bg-2); position: relative;
+  background: var(--bg-2); position: relative; overflow: hidden;
 }
+.card-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .section-gray .card-logo { background: #fafafa; }
 .logo-mono {
   width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center;
@@ -219,9 +221,15 @@ a.card { color: inherit; }
   width: 88px; height: 88px; border-radius: 20px; font-size: 28px;
 }
 .empresa-header-logo img { object-fit: cover; display: block; }
-.empresa-bloco { margin: 30px 0; }
+.empresa-bloco { margin: 0 0 30px; }
 .empresa-bloco h2 { font-size: 20px; margin-bottom: 12px; }
 .empresa-bloco p { color: var(--txt-2); white-space: pre-line; }
+
+.lead-apresentacao { color: var(--txt-2); font-size: 17px; margin: 4px 0 30px; max-width: 640px; }
+
+.empresa-grid { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
+
+.contato-lista { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 
 .lista-beneficios { display: flex; flex-direction: column; gap: 10px; }
 .beneficio-item {
@@ -240,4 +248,5 @@ a.card { color: inherit; }
   .nav-links { font-size: 12px; gap: 14px; }
   .team-banner { flex-direction: column; text-align: center; }
   .team-visual { justify-content: center; }
+  .empresa-grid { grid-template-columns: 1fr; }
 }
