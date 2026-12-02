@@ -35,10 +35,20 @@
     var grid = document.getElementById("homeFeatured");
     if (!grid) return;
 
+    var TOTAL_DESTAQUES = 3;
     var destaques = empresas.filter(function (e) { return e.destaque; });
 
+    // Sempre mostra 3: completa com outras empresas se houver menos de 3 marcadas,
+    // e corta no 3º se houver mais.
+    if (destaques.length < TOTAL_DESTAQUES) {
+      var restantes = empresas.filter(function (e) { return !e.destaque; });
+      destaques = destaques.concat(restantes).slice(0, TOTAL_DESTAQUES);
+    } else {
+      destaques = destaques.slice(0, TOTAL_DESTAQUES);
+    }
+
     if (destaques.length === 0) {
-      grid.innerHTML = '<p class="sub">Nenhum parceiro em destaque cadastrado ainda.</p>';
+      grid.innerHTML = '<p class="sub">Nenhum parceiro cadastrado ainda.</p>';
       return;
     }
 

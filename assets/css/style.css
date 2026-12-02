@@ -161,6 +161,9 @@ h2 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -.02em
 
 /* Partner grid */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+
+/* Destaques da Início: sempre 3 colunas ocupando toda a largura da seção */
+#homeFeatured { grid-template-columns: repeat(3, 1fr); }
 .card {
   background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
   overflow: hidden; transition: transform .25s, box-shadow .25s; display: flex; flex-direction: column;
@@ -237,7 +240,7 @@ a.card { color: inherit; }
   gap: 16px 40px;
   margin: 10px 0 20px;
 }
-.celula-logo { grid-column: 1; grid-row: 1; }
+.celula-logo { grid-column: 1; grid-row: 1; display: flex; justify-content: center; }
 .celula-titulo { grid-column: 2; grid-row: 1; }
 .celula-contato { grid-column: 1; grid-row: 2; }
 .celula-servicos { grid-column: 2; grid-row: 2; }
@@ -262,6 +265,10 @@ a.card { color: inherit; }
 .footer { padding: 32px 0; text-align: center; font-size: 13px; color: var(--txt-2); }
 
 /* Responsive */
+@media (max-width: 860px) {
+  #homeFeatured { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 640px) {
   .nav-links { font-size: 12px; gap: 14px; }
   .team-banner { flex-direction: column; text-align: center; }
@@ -269,4 +276,5 @@ a.card { color: inherit; }
   .empresa-grid-2x2 { grid-template-columns: 1fr; }
   .celula-logo, .celula-titulo, .celula-contato, .celula-servicos { grid-column: 1; grid-row: auto; }
   .celula-logo { margin-bottom: 8px; }
+  #homeFeatured { grid-template-columns: 1fr; }
 }
