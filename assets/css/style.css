@@ -244,6 +244,11 @@ a.card { color: inherit; }
 
 .contato-lista { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 
+.em-breve {
+  display: inline-block; font-size: 13px; color: var(--txt-2);
+  background: var(--bg-2); border-radius: 980px; padding: 7px 15px;
+}
+
 .lista-beneficios { display: flex; flex-direction: column; gap: 10px; }
 .beneficio-item {
   background: var(--bg-2); border-radius: var(--radius-sm); padding: 14px 16px;

@@ -45,48 +45,42 @@
       document.getElementById("empresaCategoria").textContent = CDL.iconeCategoria(empresa.categoria) + " " + empresa.categoria;
       document.getElementById("empresaNome").textContent = empresa.nome;
 
+      // Apresentação continua oculta quando não houver dado; os demais campos
+      // mostram "Em breve" em vez de sumir, para não deixar buracos no grid.
+      var EM_BREVE = '<span class="em-breve">Em breve</span>';
+
       if (empresa.apresentacao) {
         var elApresentacao = document.getElementById("empresaApresentacaoTexto");
         elApresentacao.textContent = empresa.apresentacao;
         elApresentacao.classList.remove("hidden");
       }
 
-      if (empresa.telefone) {
-        var digitos = String(empresa.telefone).replace(/\D/g, "");
-        var elTelefone = document.getElementById("empresaTelefoneItem");
-        elTelefone.classList.remove("hidden");
-        elTelefone.innerHTML = '<a class="btn btn-s" href="tel:' + digitos + '">📞 ' + CDL.escapeHtml(empresa.telefone) + "</a>";
-        document.getElementById("empresaContato").classList.remove("hidden");
-      }
+      document.getElementById("empresaContato").classList.remove("hidden");
+      document.getElementById("empresaTelefoneItem").classList.remove("hidden");
+      document.getElementById("empresaTelefoneItem").innerHTML = empresa.telefone
+        ? '<a class="btn btn-s" href="tel:' + String(empresa.telefone).replace(/\D/g, "") + '">📞 ' + CDL.escapeHtml(empresa.telefone) + "</a>"
+        : EM_BREVE;
 
-      var temLink = false;
+      document.getElementById("empresaLinks").classList.remove("hidden");
 
-      if (empresa.link) {
-        var elSite = document.getElementById("empresaSiteItem");
-        elSite.classList.remove("hidden");
-        elSite.innerHTML = '<a class="btn btn-s" href="' + CDL.escapeHtml(empresa.link) + '" target="_blank" rel="noopener noreferrer">🌐 Site</a>';
-        temLink = true;
-      }
+      document.getElementById("empresaSiteItem").classList.remove("hidden");
+      document.getElementById("empresaSiteItem").innerHTML = empresa.link
+        ? '<a class="btn btn-s" href="' + CDL.escapeHtml(empresa.link) + '" target="_blank" rel="noopener noreferrer">🌐 Site</a>'
+        : "🌐 " + EM_BREVE;
 
-      if (empresa.instagram) {
-        var elInstagram = document.getElementById("empresaInstagramItem");
-        elInstagram.classList.remove("hidden");
-        elInstagram.innerHTML = '<a class="btn btn-s" href="' + CDL.escapeHtml(empresa.instagram) + '" target="_blank" rel="noopener noreferrer">📷 Instagram</a>';
-        temLink = true;
-      }
+      document.getElementById("empresaInstagramItem").classList.remove("hidden");
+      document.getElementById("empresaInstagramItem").innerHTML = empresa.instagram
+        ? '<a class="btn btn-s" href="' + CDL.escapeHtml(empresa.instagram) + '" target="_blank" rel="noopener noreferrer">📷 Instagram</a>'
+        : "📷 " + EM_BREVE;
 
-      if (temLink) {
-        document.getElementById("empresaLinks").classList.remove("hidden");
-      }
-
-      if (empresa.servicos) {
-        document.getElementById("empresaServicos").classList.remove("hidden");
-        document.getElementById("empresaServicosTexto").textContent = empresa.servicos;
-      }
+      document.getElementById("empresaServicos").classList.remove("hidden");
+      document.getElementById("empresaServicosTexto").innerHTML = empresa.servicos
+        ? CDL.escapeHtml(empresa.servicos)
+        : EM_BREVE;
 
       document.getElementById("beneficiosLista").innerHTML = dados.beneficios.length
         ? dados.beneficios.map(itemBeneficioHTML).join("")
-        : '<p class="sub">Nenhum benefício cadastrado ainda.</p>';
+        : '<p class="sub">' + EM_BREVE + "</p>";
 
       elCarregando.classList.add("hidden");
       elConteudo.classList.remove("hidden");
