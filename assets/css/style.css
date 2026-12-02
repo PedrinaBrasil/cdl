@@ -238,7 +238,7 @@ a.card { color: inherit; }
   gap: 16px 40px;
   margin: 10px 0 20px;
 }
-.celula-logo { grid-column: 1; grid-row: 1; display: flex; justify-content: center; }
+.celula-logo { grid-column: 1; grid-row: 1; display: flex; justify-content: center; align-items: center; }
 .celula-titulo { grid-column: 2; grid-row: 1; }
 .celula-contato { grid-column: 1; grid-row: 2; }
 .celula-servicos { grid-column: 2; grid-row: 2; }
