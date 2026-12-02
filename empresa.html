@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parceiro — Clube de Benefícios CDL Natal</title>
+  <meta name="description" content="Detalhes do parceiro, contato e benefícios disponíveis no Clube de Benefícios da CDL Natal.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark"><i></i><i></i><i></i></span>Clube CDL Natal</a>
+      <div class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="parceiros.html">Parceiros</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="section" style="padding-top:40px; min-height:70vh">
+      <div class="wrap">
+        <a class="btn-l" href="parceiros.html" style="display:inline-flex">‹ Voltar para parceiros</a>
+
+        <div id="empresaCarregando" class="sub" style="margin-top:24px">Carregando empresa…</div>
+
+        <div id="empresaConteudo" class="hidden">
+          <div class="empresa-header">
+            <div class="empresa-header-logo" id="empresaLogo"></div>
+            <div>
+              <span class="card-cat" id="empresaCategoria"></span>
+              <h1 id="empresaNome" style="font-size:clamp(26px,4vw,38px)"></h1>
+            </div>
+          </div>
+
+          <div id="empresaContato" class="empresa-bloco hidden">
+            <h2>Contato</h2>
+            <div id="empresaTelefone"></div>
+          </div>
+
+          <div id="empresaLinks" class="empresa-bloco hidden">
+            <h2>Site e redes sociais</h2>
+            <div class="hero-actions" style="justify-content:flex-start" id="empresaLinksBotoes"></div>
+          </div>
+
+          <div id="empresaApresentacao" class="empresa-bloco hidden">
+            <h2>Apresentação</h2>
+            <p id="empresaApresentacaoTexto"></p>
+          </div>
+
+          <div id="empresaServicos" class="empresa-bloco hidden">
+            <h2>Serviços</h2>
+            <p id="empresaServicosTexto"></p>
+          </div>
+
+          <div class="empresa-bloco">
+            <h2>Benefícios para a empresa</h2>
+            <div class="lista-beneficios" id="beneficiosEmpresaLista"></div>
+          </div>
+
+          <div class="empresa-bloco">
+            <h2>Benefícios para a equipe</h2>
+            <div class="lista-beneficios" id="beneficiosEquipeLista"></div>
+          </div>
+        </div>
+
+        <div id="empresaNaoEncontrada" class="hidden" style="margin-top:24px">
+          <p class="sub" style="margin-bottom:16px">Parceiro não encontrado.</p>
+          <a class="btn btn-p" href="parceiros.html">Ver todos os parceiros</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><p>&copy; <span id="ano-atual"></span> CDL Natal — Clube de Benefícios.</p></div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/empresa.js"></script>
+</body>
+</html>

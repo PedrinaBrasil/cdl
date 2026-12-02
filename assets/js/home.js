@@ -43,7 +43,7 @@
     }
 
     grid.innerHTML = destaques.map(function (empresa) {
-      return CDL.cartaoHTML(empresa, CDL.beneficioDe(beneficios, empresa.id));
+      return CDL.cartaoHTML(empresa, CDL.beneficioDestaque(CDL.beneficiosDe(beneficios, empresa.id)));
     }).join("");
   }
 

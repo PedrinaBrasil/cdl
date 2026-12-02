@@ -44,8 +44,9 @@
     return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
   }
 
-  function pedirSupabase(tabela) {
-    return fetch(SUPABASE_URL + "/rest/v1/" + tabela + "?select=*&order=id", {
+  function pedirSupabase(tabela, filtroExtra) {
+    var url = SUPABASE_URL + "/rest/v1/" + tabela + "?select=*&order=id" + (filtroExtra || "");
+    return fetch(url, {
       headers: {
         apikey: SUPABASE_KEY,
         Authorization: "Bearer " + SUPABASE_KEY
@@ -53,6 +54,18 @@
     }).then(function (r) {
       if (!r.ok) throw new Error("Falha ao carregar " + tabela + " (HTTP " + r.status + ")");
       return r.json();
+    });
+  }
+
+  function carregarEmpresa(id) {
+    return Promise.all([
+      pedirSupabase("empresas", "&id=eq." + encodeURIComponent(id)),
+      pedirSupabase("beneficios", "&empresa_id=eq." + encodeURIComponent(id))
+    ]).then(function (resultados) {
+      var beneficios = resultados[1].map(function (b) {
+        return Object.assign({}, b, { empresaId: b.empresa_id });
+      });
+      return { empresa: resultados[0][0] || null, beneficios: beneficios };
     });
   }
 
@@ -68,8 +81,13 @@
     });
   }
 
-  function beneficioDe(beneficios, empresaId) {
-    return beneficios.find(function (b) { return b.empresaId === empresaId; });
+  function beneficiosDe(beneficios, empresaId) {
+    return beneficios.filter(function (b) { return b.empresaId === empresaId; });
+  }
+
+  function beneficioDestaque(listaBeneficios) {
+    if (!listaBeneficios || listaBeneficios.length === 0) return null;
+    return listaBeneficios.find(function (b) { return b.destaque; }) || listaBeneficios[0];
   }
 
   function logoHTML(empresa) {
@@ -85,13 +103,10 @@
   function cartaoHTML(empresa, beneficio) {
     var aud = audiencia(beneficio ? beneficio.tipo : "ambos");
     var titulo = beneficio ? beneficio.titulo : "Benefício a definir";
-    var tag = empresa.link ? "a" : "article";
-    var atributosLink = empresa.link
-      ? ' href="' + escapeHtml(empresa.link) + '" target="_blank" rel="noopener noreferrer"'
-      : "";
+    var href = "empresa.html?id=" + encodeURIComponent(empresa.id);
 
     return (
-      "<" + tag + ' class="card" data-cat="' + escapeHtml(empresa.categoria) + '" data-tipo="' + (beneficio ? beneficio.tipo : "") + '"' + atributosLink + ">" +
+      '<a class="card" href="' + href + '" data-cat="' + escapeHtml(empresa.categoria) + '" data-tipo="' + (beneficio ? beneficio.tipo : "") + '">' +
         '<div class="card-logo">' +
           logoHTML(empresa) +
           '<span class="tag-aud ' + aud.classe + '">' + aud.texto + "</span>" +
@@ -101,7 +116,7 @@
           '<span class="card-name">' + escapeHtml(empresa.nome) + "</span>" +
           '<span class="card-benefit">' + escapeHtml(titulo) + "</span>" +
         "</div>" +
-      "</" + tag + ">"
+      "</a>"
     );
   }
 
@@ -140,10 +155,12 @@
   }
 
   // Monta um catálogo filtrável (busca + categoria + segmento de público).
+  // Uma empresa pode ter vários benefícios; o card mostra o benefício marcado
+  // como destaque (ou o primeiro, se nenhum estiver marcado).
   // config: {
   //   elementos: { busca, chips, segmentado, grid, info },
-  //   tiposPermitidos: array de tipos fixos (ex.: ["B2C","ambos"]) ou null para todos,
-  //   categoriaInicial: categoria pré-selecionada (ex.: vinda da URL) ou null
+  //   categoriaInicial: categoria pré-selecionada (ex.: vinda da URL) ou null,
+  //   segmentoInicial: "all" | "empresa" | "equipe" (ex.: vindo da URL)
   // }
   function iniciarCatalogo(config) {
     var els = config.elementos;
@@ -156,25 +173,25 @@
     var estado = {
       q: "",
       categoria: config.categoriaInicial || "all",
-      segmento: "all"
+      segmento: config.segmentoInicial || "all"
     };
+
+    if (segEl && estado.segmento !== "all") {
+      segEl.querySelectorAll("[data-seg]").forEach(function (b) {
+        b.classList.toggle("on", b.dataset.seg === estado.segmento);
+      });
+    }
 
     carregarDados()
       .then(function (dados) {
-        function passaFiltroFixo(beneficio) {
-          if (!config.tiposPermitidos) return true;
-          return beneficio && config.tiposPermitidos.indexOf(beneficio.tipo) !== -1;
-        }
-
         function itensBase() {
           return dados.empresas
             .map(function (empresa) {
-              return { empresa: empresa, beneficio: beneficioDe(dados.beneficios, empresa.id) };
+              var todos = beneficiosDe(dados.beneficios, empresa.id);
+              var combinaveis = todos.filter(function (b) { return tipoCombinaComSegmento(b.tipo, estado.segmento); });
+              return { empresa: empresa, beneficios: combinaveis };
             })
-            .filter(function (item) {
-              return passaFiltroFixo(item.beneficio) &&
-                tipoCombinaComSegmento(item.beneficio ? item.beneficio.tipo : "ambos", estado.segmento);
-            });
+            .filter(function (item) { return item.beneficios.length > 0; });
         }
 
         function itensFiltrados() {
@@ -184,10 +201,8 @@
           return base.filter(function (item) {
             if (estado.categoria !== "all" && item.empresa.categoria !== estado.categoria) return false;
             if (!termo) return true;
-            var alvo = normalizar(
-              item.empresa.nome + " " + item.empresa.categoria + " " +
-              (item.beneficio ? item.beneficio.titulo + " " + item.beneficio.descricao : "")
-            );
+            var textoBeneficios = item.beneficios.map(function (b) { return b.titulo + " " + b.descricao; }).join(" ");
+            var alvo = normalizar(item.empresa.nome + " " + item.empresa.categoria + " " + textoBeneficios);
             return termo.split(/\s+/).every(function (palavra) { return alvo.indexOf(palavra) !== -1; });
           }).sort(function (a, b) { return a.empresa.nome.localeCompare(b.empresa.nome, "pt-BR"); });
         }
@@ -213,7 +228,7 @@
 
           if (gridEl) {
             gridEl.innerHTML = lista.length
-              ? lista.map(function (item) { return cartaoHTML(item.empresa, item.beneficio); }).join("")
+              ? lista.map(function (item) { return cartaoHTML(item.empresa, beneficioDestaque(item.beneficios)); }).join("")
               : '<div class="empty">Nenhum parceiro encontrado.<br>Tente outra palavra ou categoria.</div>';
           }
 
@@ -270,8 +285,11 @@
     audiencia: audiencia,
     iniciais: iniciais,
     carregarDados: carregarDados,
-    beneficioDe: beneficioDe,
+    carregarEmpresa: carregarEmpresa,
+    beneficiosDe: beneficiosDe,
+    beneficioDestaque: beneficioDestaque,
     cartaoHTML: cartaoHTML,
+    logoHTML: logoHTML,
     escapeHtml: escapeHtml,
     animarContador: animarContador,
     iniciarCatalogo: iniciarCatalogo

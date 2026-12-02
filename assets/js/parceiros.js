@@ -3,6 +3,8 @@
 
   var params = new URLSearchParams(window.location.search);
   var categoriaInicial = params.get("cat");
+  var segmentoParam = params.get("seg");
+  var segmentoInicial = ["all", "empresa", "equipe"].indexOf(segmentoParam) !== -1 ? segmentoParam : "all";
 
   CDL.iniciarCatalogo({
     elementos: {
@@ -13,6 +15,7 @@
       info: "infoPartners"
     },
     tiposPermitidos: null,
-    categoriaInicial: categoriaInicial
+    categoriaInicial: categoriaInicial,
+    segmentoInicial: segmentoInicial
   });
 })();
