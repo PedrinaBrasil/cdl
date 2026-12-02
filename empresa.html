@@ -26,18 +26,18 @@
         <div id="empresaCarregando" class="sub" style="margin-top:24px">Carregando empresa…</div>
 
         <div id="empresaConteudo" class="hidden">
-          <div class="empresa-header">
-            <div class="empresa-header-logo" id="empresaLogo"></div>
-            <div>
+          <div class="empresa-grid-2x2">
+            <div class="celula-logo">
+              <div class="empresa-header-logo" id="empresaLogo"></div>
+            </div>
+
+            <div class="celula-titulo">
               <span class="card-cat" id="empresaCategoria"></span>
               <h1 id="empresaNome" style="font-size:clamp(26px,4vw,38px)"></h1>
+              <p id="empresaApresentacaoTexto" class="lead-apresentacao hidden"></p>
             </div>
-          </div>
 
-          <p id="empresaApresentacaoTexto" class="lead-apresentacao hidden"></p>
-
-          <div class="empresa-grid">
-            <div class="empresa-coluna-esquerda">
+            <div class="celula-contato">
               <div id="empresaContato" class="empresa-bloco hidden">
                 <h2>Contato</h2>
                 <div class="contato-lista">
@@ -54,7 +54,7 @@
               </div>
             </div>
 
-            <div class="empresa-coluna-direita">
+            <div class="celula-servicos">
               <div id="empresaServicos" class="empresa-bloco hidden">
                 <h2>Serviços</h2>
                 <p id="empresaServicosTexto"></p>

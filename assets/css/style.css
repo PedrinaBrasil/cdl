@@ -219,7 +219,6 @@ a.card { color: inherit; }
 /* Página de detalhe da empresa */
 .hidden { display: none !important; }
 
-.empresa-header { display: flex; align-items: center; gap: 20px; margin: 10px 0 30px; flex-wrap: wrap; }
 .empresa-header-logo .logo-mono,
 .empresa-header-logo img {
   width: 88px; height: 88px; border-radius: 20px; font-size: 28px;
@@ -229,9 +228,19 @@ a.card { color: inherit; }
 .empresa-bloco h2 { font-size: 20px; margin-bottom: 12px; }
 .empresa-bloco p { color: var(--txt-2); white-space: pre-line; }
 
-.lead-apresentacao { color: var(--txt-2); font-size: 17px; margin: 4px 0 30px; max-width: 640px; }
+.lead-apresentacao { color: var(--txt-2); font-size: 17px; margin: 10px 0 0; max-width: 640px; }
 
-.empresa-grid { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
+/* Grid 2x2: logo | título+apresentação // contato+links | serviços+benefícios */
+.empresa-grid-2x2 {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 16px 40px;
+  margin: 10px 0 20px;
+}
+.celula-logo { grid-column: 1; grid-row: 1; }
+.celula-titulo { grid-column: 2; grid-row: 1; }
+.celula-contato { grid-column: 1; grid-row: 2; }
+.celula-servicos { grid-column: 2; grid-row: 2; }
 
 .contato-lista { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 
@@ -252,5 +261,7 @@ a.card { color: inherit; }
   .nav-links { font-size: 12px; gap: 14px; }
   .team-banner { flex-direction: column; text-align: center; }
   .team-visual { justify-content: center; }
-  .empresa-grid { grid-template-columns: 1fr; }
+  .empresa-grid-2x2 { grid-template-columns: 1fr; }
+  .celula-logo, .celula-titulo, .celula-contato, .celula-servicos { grid-column: 1; grid-row: auto; }
+  .celula-logo { margin-bottom: 8px; }
 }
