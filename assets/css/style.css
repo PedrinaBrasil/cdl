@@ -261,6 +261,8 @@ a.card { color: inherit; }
 
 /* Footer */
 .footer { padding: 32px 0; text-align: center; font-size: 13px; color: var(--txt-2); }
+.footer .footer-links { margin-top: 8px; }
+.footer .footer-links a { color: var(--txt-2); text-decoration: underline; }
 
 /* Responsive */
 @media (max-width: 860px) {
